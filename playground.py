@@ -1,0 +1,142 @@
+"""Every component on one page, each with its preview.
+
+    spidder dev            serves this page and reloads it as you save
+
+A component is a file in components/, and its preview a file in previews/.
+Adding one? Add its preview below, and a line to PAGES for the side menu.
+"""
+
+from spidder import a, aside, code, component, div, h1, h2, header, main, nav, p, section
+
+from previews.alert import AlertDemo
+from previews.async_view import AsyncViewDemo
+from previews.avatar import AvatarDemo
+from previews.badge import BadgeDemo
+from previews.button import ButtonDemo
+from previews.card import CardDemo
+from previews.checkbox import CheckboxDemo
+from previews.dialog import DialogDemo
+from previews.icon import IconDemo
+from previews.menu import MenuDemo
+from previews.progress import ProgressDemo
+from previews.select import SelectDemo
+from previews.skeleton import SkeletonDemo
+from previews.spinner import SpinnerDemo
+from previews.stack import StackDemo
+from previews.switch import SwitchDemo
+from previews.table import TableDemo
+from previews.tabs import TabsDemo
+from previews.text_field import TextFieldDemo
+from previews.toast import ToastDemo
+
+# The side menu: (title, file), in the order the page shows them.
+PAGES = [
+    {"title": "Button", "file": "button"},
+    {"title": "Badge", "file": "badge"},
+    {"title": "Avatar", "file": "avatar"},
+    {"title": "Icon", "file": "icon"},
+    {"title": "Card", "file": "card"},
+    {"title": "Stack", "file": "stack"},
+    {"title": "TextField", "file": "text_field"},
+    {"title": "Checkbox", "file": "checkbox"},
+    {"title": "Switch", "file": "switch"},
+    {"title": "Select", "file": "select"},
+    {"title": "Tabs", "file": "tabs"},
+    {"title": "Alert", "file": "alert"},
+    {"title": "Toast", "file": "toast"},
+    {"title": "Spinner", "file": "spinner"},
+    {"title": "Skeleton", "file": "skeleton"},
+    {"title": "Progress", "file": "progress"},
+    {"title": "AsyncView", "file": "async_view"},
+    {"title": "Dialog", "file": "dialog"},
+    {"title": "Menu", "file": "menu"},
+    {"title": "Table", "file": "table"},
+]
+
+
+@component
+def Preview(title: str, file: str, children=None):
+    return section(
+        id=file,
+        className="scroll-mt-6 flex flex-col gap-3",
+        children=[
+            div(
+                className="flex flex-wrap items-baseline justify-between gap-2",
+                children=[
+                    h2(title, className="text-lg font-semibold text-zinc-900"),
+                    p(
+                        code(f"components/{file}.py"),
+                        " · ",
+                        code(f"previews/{file}.py"),
+                        className="text-xs text-zinc-500",
+                    ),
+                ],
+            ),
+            div(
+                className="flex min-h-40 items-center justify-center rounded-2xl bg-zinc-50 p-8 ring-1 ring-zinc-950/5",
+                children=[children],
+            ),
+        ],
+    )
+
+
+@component
+def Playground():
+    return div(
+        className="mx-auto flex max-w-6xl gap-10 px-6 py-10",
+        children=[
+            aside(
+                className="sticky top-10 hidden h-[calc(100vh-5rem)] w-44 shrink-0 overflow-y-auto md:block",
+                children=[
+                    nav(
+                        className="flex flex-col gap-0.5 text-sm",
+                        children=[
+                            a(
+                                page["title"],
+                                href=f"#{page['file']}",
+                                key=page["file"],
+                                className="rounded-md px-2 py-1 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
+                            )
+                            for page in PAGES
+                        ],
+                    )
+                ],
+            ),
+            main(
+                className="flex min-w-0 flex-1 flex-col gap-12",
+                children=[
+                    header(
+                        className="flex flex-col gap-2",
+                        children=[
+                            h1("spidder components", className="text-2xl font-semibold text-zinc-900"),
+                            p(
+                                "Every component in components/, as its preview in previews/ shows it. "
+                                "Save a file and this page reloads.",
+                                className="text-sm text-zinc-600",
+                            ),
+                        ],
+                    ),
+                    Preview("Button", "button", children=[ButtonDemo()]),
+                    Preview("Badge", "badge", children=[BadgeDemo()]),
+                    Preview("Avatar", "avatar", children=[AvatarDemo()]),
+                    Preview("Icon", "icon", children=[IconDemo()]),
+                    Preview("Card", "card", children=[CardDemo()]),
+                    Preview("Stack", "stack", children=[StackDemo()]),
+                    Preview("TextField", "text_field", children=[TextFieldDemo()]),
+                    Preview("Checkbox", "checkbox", children=[CheckboxDemo()]),
+                    Preview("Switch", "switch", children=[SwitchDemo()]),
+                    Preview("Select", "select", children=[SelectDemo()]),
+                    Preview("Tabs", "tabs", children=[TabsDemo()]),
+                    Preview("Alert", "alert", children=[AlertDemo()]),
+                    Preview("Toast", "toast", children=[ToastDemo()]),
+                    Preview("Spinner", "spinner", children=[SpinnerDemo()]),
+                    Preview("Skeleton", "skeleton", children=[SkeletonDemo()]),
+                    Preview("Progress", "progress", children=[ProgressDemo()]),
+                    Preview("AsyncView", "async_view", children=[AsyncViewDemo()]),
+                    Preview("Dialog", "dialog", children=[DialogDemo()]),
+                    Preview("Menu", "menu", children=[MenuDemo()]),
+                    Preview("Table", "table", children=[TableDemo()]),
+                ],
+            ),
+        ],
+    )

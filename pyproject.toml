@@ -1,0 +1,9 @@
+# Settings for `spidder dev` and `spidder build` in this repository. The
+# components are not a package of their own: they ship inside spidder, as
+# spidder.ui (see README.md).
+[tool.spidder]
+# The page `spidder dev` serves: every component and its preview.
+entry = "playground.py"
+# The accent colour the components are drawn in, near-black unless set: try
+# "blue-600" or "#16a34a" to check a change works in every accent.
+# accent = "blue-600"

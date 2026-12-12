@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+from spidder import merge_classes, component, path, svg
+
+
+# Icons, drawn on a 24×24 grid with a 2px round stroke. `Icon("check")`.
+ICONS = {
+    "check": "M5 12.5l4.5 4.5L19 7.5",
+    "x": "M6 6l12 12M18 6L6 18",
+    "plus": "M12 5v14M5 12h14",
+    "minus": "M5 12h14",
+    "chevron-down": "M6 9l6 6 6-6",
+    "chevron-up": "M6 15l6-6 6 6",
+    "chevron-right": "M9 6l6 6-6 6",
+    "chevron-left": "M15 6l-6 6 6 6",
+    "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4",
+    "arrow-right": "M5 12h14M13 6l6 6-6 6",
+    "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01",
+    "success": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5",
+    "warning": "M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01",
+    "error": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5",
+    "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
+    "mail": "M4 6h16v12H4zM4 7l8 6 8-6",
+    "user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0",
+    "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8",
+    "edit": "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4",
+    "copy": "M9 9h11v11H9zM5 15H4V4h11v1",
+    "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+    "download": "M12 4v11M7 10l5 5 5-5M5 20h14",
+    "more": "M5 12h.01M12 12h.01M19 12h.01",
+    "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+}
+
+
+@component
+def Icon(name: str, size: str = "md", className: str = ""):
+    """An icon from the set in `ICONS`, drawn in the current text colour:
+    check, x, plus, minus, chevron-down/up/left/right, chevrons-up-down,
+    arrow-right, info, success, warning, error, search, mail, user, settings,
+    edit, copy, trash, download, more, calendar. `size` is "sm", "md" or "lg"."""
+    return svg(
+        view_box="0 0 24 24",
+        fill="none",
+        stroke="currentColor",
+        stroke_width="2",
+        stroke_linecap="round",
+        stroke_linejoin="round",
+        aria_hidden="true",
+        className=merge_classes(
+            "shrink-0 " + ("size-3.5" if size == "sm" else "size-5" if size == "lg" else "size-4"), className
+        ),
+        children=[path(d=ICONS.get(name, ""))],
+    )

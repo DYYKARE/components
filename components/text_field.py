@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+from typing import Callable
+
+from spidder import merge_classes, component, div, input, span
+
+from .icon import Icon
+
+
+@component
+def TextField(
+    value: str,
+    on_input: Callable[[str], None],
+    label: str = "",
+    placeholder: str = "",
+    type: str = "text",
+    hint: str = "",
+    error: str = "",
+    icon: str = "",
+    className: str = "",
+):
+    """A text box with an optional label, hint and leading `icon`. `on_input`
+    receives the text on every keystroke. `error` shows the box in red with
+    the message under it, in place of the hint."""
+    return label(
+        className="group/field flex flex-col gap-1.5",
+        children=[
+            span(label, className="text-sm font-medium text-zinc-800") if label else None,
+            div(
+                className="relative flex items-center",
+                children=[
+                    span(
+                        className="pointer-events-none absolute left-3 transition-colors duration-150 "
+                        + ("text-red-400" if error else "text-zinc-400 group-focus-within/field:text-accent-ink"),
+                        children=[Icon(icon)],
+                    )
+                    if icon
+                    else None,
+                    input(
+                        type=type,
+                        value=value,
+                        placeholder=placeholder,
+                        aria_label=label,
+                        aria_invalid="true" if error else None,
+                        on_input=on_input,
+                        className=merge_classes(
+            "h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 "
+                        "shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 "
+                        "placeholder:text-zinc-400 focus:outline-4 focus:outline-offset-0 "
+                        + ("pl-9.5 " if icon else "")
+                        + (
+                            "ring-red-300 focus:ring-red-500 focus:outline-red-500/15"
+                            if error
+                            else "ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10"
+                        ), className
+        ),
+                    ),
+                ],
+            ),
+            span(
+                className="flex items-center gap-1.5 text-xs font-medium text-red-600",
+                children=[Icon("error", size="sm"), span(error)],
+            )
+            if error
+            else span(hint, className="text-xs text-zinc-500")
+            if hint
+            else None,
+        ],
+    )
