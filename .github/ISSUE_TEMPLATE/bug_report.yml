@@ -1,0 +1,70 @@
+name: Bug report
+description: A component looks or behaves wrong.
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search the [existing issues](https://github.com/spidder-dev/components/issues?q=is%3Aissue) first.
+        If the bug is in the spidder compiler rather than a component (a compile error you think is wrong, say), report it here too and the maintainers will pass it on.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Alert
+        - AsyncView
+        - Avatar
+        - Badge
+        - Button
+        - Card
+        - Checkbox
+        - Dialog
+        - Icon
+        - Menu
+        - Progress
+        - Select
+        - Skeleton
+        - Spinner
+        - Stack
+        - Switch
+        - Table
+        - Tabs
+        - TextField
+        - Toast
+        - Several, or not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      placeholder: Clicking a Menu item with the keyboard closes the menu but doesn't run on_select.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows it
+      description: The smallest app that shows the bug.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Output of `spidder --version`
+      placeholder: spidder 0.5.0 (Tailwind 4.3.5, spidder-ui 0.1.0)
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 143 on macOS 15
+  - type: checkboxes
+    id: work
+    attributes:
+      label: Working on it
+      options:
+        - label: I'd like to fix this myself, if a maintainer assigns it to me.
