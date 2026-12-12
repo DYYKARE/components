@@ -15,3 +15,5 @@ jobs:
           python-version: "3.12"
       - run: pip install spidder
       - run: python tools/check.py
+      # The package builds, as a release would build it.
+      - run: pip install build && python -m build

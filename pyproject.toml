@@ -1,6 +1,49 @@
-# Settings for `spidder dev` and `spidder build` in this repository. The
-# components are not a package of their own: they ship inside spidder, as
-# spidder.ui (see README.md).
+# spidder-ui on PyPI: spidder's components. `pip install spidder` installs it
+# too, and apps import it as spidder.ui (or spidder_ui).
+#
+# The wheel holds one module, spidder_ui/__init__.py: tools/hatch_build.py
+# writes it with tools/bundle.py, joining the files in components/, because
+# the compiler takes its library as one module.
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spidder-ui"
+version = "0.1.0"
+description = "spidder's components, from Button to Table, written in the Python spidder compiles."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# 0.5.0 is the first compiler that finds this package once it is installed.
+dependencies = ["spidder>=0.5.0"]
+keywords = ["ui", "components", "spidder", "tailwind", "frontend"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: User Interfaces",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/spidder-dev/components"
+Issues = "https://github.com/spidder-dev/components/issues"
+Changelog = "https://github.com/spidder-dev/components/blob/main/CHANGELOG.md"
+spidder = "https://pypi.org/project/spidder/"
+
+[tool.hatch.build.targets.wheel]
+# Nothing from the folder as it is: the hook adds the bundled module.
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "tools/hatch_build.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["components/", "tools/bundle.py", "tools/hatch_build.py", "README.md", "CHANGELOG.md", "LICENSE"]
+
+# Settings for `spidder dev` and `spidder build` in this repository.
 [tool.spidder]
 # The page `spidder dev` serves: every component and its preview.
 entry = "playground.py"

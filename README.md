@@ -1,14 +1,24 @@
-# spidder components
+# spidder-ui
 
-The components of [spidder](https://pypi.org/project/spidder/), the framework that compiles Python into web UIs. Twenty of them, from `Button` to `Table`, written in the same Python a spidder app is written in.
+The components of [spidder](https://pypi.org/project/spidder/), the framework that compiles Python into web UIs. There are twenty, from `Button` to `Table`, written in the same Python a spidder app is written in.
 
 ```python
 from spidder.ui import Button, Card, Dialog, Menu, Table
 ```
 
-You don't install this repository to use them. They ship inside spidder as `spidder.ui`, so `pip install spidder` already gives you every one. This is where they are developed. Each component is one file, and you can work on it with nothing but spidder installed. No Rust, no Node.
+## Install
 
-## Try it
+`pip install spidder` installs the components too, so there is usually nothing else to do. To get newer components without waiting for a new spidder:
+
+```sh
+pip install -U spidder-ui
+```
+
+`spidder --version` names the spidder-ui version your app compiles against. Apps import the components as `spidder.ui` or as `spidder_ui`; both are the same module. spidder-ui needs spidder 0.5.0 or newer.
+
+## Work on the components
+
+The components are developed in [github.com/spidder-dev/components](https://github.com/spidder-dev/components). Each one is a file, and working on one needs nothing but spidder: no Rust, no Node.
 
 ```sh
 git clone https://github.com/spidder-dev/components
@@ -18,9 +28,7 @@ pip install spidder
 spidder dev
 ```
 
-`spidder dev` serves the playground at http://127.0.0.1:8000: every component on one page, with its preview. Save any file and the page reloads.
-
-## What's here
+`spidder dev` serves the playground at http://127.0.0.1:8000. It shows every component on one page, each with its preview. Save any file and the page reloads.
 
 | Path | What it is |
 |---|---|
@@ -28,20 +36,18 @@ spidder dev
 | `previews/` | One preview app per component, showing what it can do. |
 | `playground.py` | The page `spidder dev` serves: every preview, with a menu. |
 | `tools/check.py` | The checks CI runs. Run it before you open a pull request. |
-| `tools/bundle.py` | Joins `components/` into the one file spidder ships as `spidder.ui`. |
+| `tools/bundle.py` | Joins `components/` into one module, the `spidder_ui/__init__.py` the package ships. |
+
+Fixes, new variants and new components are welcome. The [contributing guide](https://github.com/spidder-dev/components/blob/main/CONTRIBUTING.md) explains how a component is put together, the rules every one follows, and how to add one.
 
 ## How a change reaches people
 
-1. A pull request here is checked by CI and reviewed.
-2. When spidder prepares a release, it takes a copy of this repository at a chosen commit. `tools/bundle.py` turns that copy into `spidder/ui.py` inside the compiler.
-3. The next `pip install -U spidder` has it.
+1. A pull request is checked by CI and reviewed.
+2. The maintainers release a new spidder-ui to PyPI. `pip install -U spidder-ui` gets it, and so does `pip install spidder` for new installs.
+3. spidder's next release also refreshes the copy built into the compiler. The compiler uses that copy only when the package isn't installed beside it.
 
-So a change merged here is in the next spidder release, not the one already out.
-
-## Contributing
-
-Fixes, new variants and new components are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how a component is put together, the rules every one follows, and how to add a new one.
+What changed in each release is in the [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE).
+[MIT](https://github.com/spidder-dev/components/blob/main/LICENSE).

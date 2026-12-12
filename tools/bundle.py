@@ -70,7 +70,8 @@ def is_docstring(node: ast.stmt) -> bool:
     return isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)
 
 
-def bundle() -> str:
+def bundle(otherwise: str = "an unknown commit") -> str:
+    """The bundle's text. `otherwise` names it in its header outside a git checkout."""
     found = sorted(path.stem for path in COMPONENTS.glob("*.py") if path.stem != "__init__")
     missing = [name for name in found if name not in ORDER]
     if missing:
@@ -152,7 +153,7 @@ def bundle() -> str:
     first = [n for n in ("after", "merge_classes") if n in spidder]
     spidder_sorted = first + sorted(n for n in spidder if n not in first)
 
-    out = [comment_header(), docstring, "", "from __future__ import annotations", ""]
+    out = [comment_header(otherwise), docstring, "", "from __future__ import annotations", ""]
     if typing:
         out += [f"from typing import {', '.join(sorted(typing))}", ""]
     out += ["from spidder import ("] + [f"    {n}," for n in spidder_sorted] + [")", ""]
@@ -163,17 +164,22 @@ def bundle() -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def comment_header() -> str:
+def comment_header(otherwise: str) -> str:
+    """The commit it was made from (spidder's tools read it), or `otherwise`
+    outside a git checkout, as when a wheel is built from the sdist."""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
     try:
-        version = subprocess.run(
-            ["git", "describe", "--always", "--dirty"], cwd=ROOT, capture_output=True, text=True, check=True
-        ).stdout.strip()
+        made_from = git("rev-parse", "--short", "HEAD")
+        if git("status", "--porcelain", "--", "components"):
+            made_from += "-dirty"
     except (OSError, subprocess.CalledProcessError):
-        version = "an unknown commit"
+        made_from = otherwise
     return (
-        f"# Generated from https://github.com/spidder-dev/components ({version})\n"
-        "# by its tools/bundle.py. Change the components there: this file is\n"
-        "# replaced whenever spidder takes a new copy."
+        f"# Generated from https://github.com/spidder-dev/components ({made_from})\n"
+        "# by its tools/bundle.py. Change the components there, not here: this\n"
+        "# file is made from them."
     )
 
 

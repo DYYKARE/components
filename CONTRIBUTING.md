@@ -70,7 +70,7 @@ Take `Badge` as the pattern, and say it's called `Kbd`:
 5. **`components/__init__.py`**: add `Kbd` to the list of components in its docstring. That docstring is what people see for `spidder.ui` in their editor.
 6. **`python tools/check.py`**: it tells you if any of the above is missing.
 
-Every name across `components/` ends up in one module, `spidder.ui`. So a new component, constant or helper needs a name no other file uses; the bundler stops if two clash.
+Every name across `components/` ends up in one module, `spidder_ui` (which apps also import as `spidder.ui`). So a new component, constant or helper needs a name no other file uses; the bundler stops if two clash.
 
 It's worth opening an issue before you build a big component. Then we can agree on its props first.
 
@@ -87,7 +87,17 @@ CI uses the newest spidder on PyPI. If your change needs something only spidder'
 
 ## What happens after merging
 
-The spidder compiler takes a copy of this repository when it prepares a release, so a merged change reaches people in the next spidder release. The docs page for each component, on spidder's website, is updated by the maintainers. You don't need to write it, but a pull request that adds a prop should say what the prop does.
+A merged change reaches people with the next release of spidder-ui on PyPI, which the maintainers make (see [Releasing](#releasing)). The docs page for each component, on spidder's website, is updated by the maintainers. You don't need to write it, but a pull request that adds a prop should say what the prop does. A change worth a line in [CHANGELOG.md](CHANGELOG.md) can add it under `Unreleased`.
+
+## Releasing
+
+For maintainers:
+
+1. Set the new version in `pyproject.toml`, and turn `Unreleased` in `CHANGELOG.md` into that version.
+2. If the components now need a newer spidder, raise `spidder>=` in `pyproject.toml` to match.
+3. Merge to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+`.github/workflows/release.yml` runs the checks, makes sure the tag matches the version, builds the package, checks the wheel, and publishes it to PyPI with trusted publishing. No token is stored. spidder's next release then refreshes the copy built into the compiler.
 
 ## License
 

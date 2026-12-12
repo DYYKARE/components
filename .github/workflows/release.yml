@@ -1,0 +1,67 @@
+# Build spidder-ui and publish it to PyPI when a version tag is pushed
+# (git tag v0.1.0 && git push origin v0.1.0).
+#
+# Publishing uses PyPI's trusted publishing: no token is stored here. On PyPI,
+# this repository is the publisher for spidder-ui: owner spidder-dev,
+# repository components, workflow release.yml, environment pypi.
+#
+# Running it by hand (Actions > release > Run workflow) builds and checks the
+# package without publishing anything.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build spidder
+      - name: The checks
+        run: python tools/check.py
+      - name: The tag matches the version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(grep -m1 '^version' pyproject.toml | cut -d'"' -f2)"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "error: the tag is $GITHUB_REF_NAME, but pyproject.toml says $version" >&2
+            exit 1
+          fi
+      - run: python -m build
+      - name: The wheel holds every component
+        run: |
+          python -m pip install --no-deps dist/*.whl
+          python - <<'PY'
+          import re, pathlib, spidder_ui
+          source = pathlib.Path(spidder_ui.__file__).read_text()
+          names = re.findall(r"^def (\w+)\(", source, re.M)
+          assert len(names) >= 20 and all(hasattr(spidder_ui, n) for n in names), names
+          print(f"spidder_ui holds {len(names)} components")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
