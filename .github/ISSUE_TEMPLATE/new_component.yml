@@ -1,0 +1,48 @@
+name: New component
+description: Propose a component the library doesn't have.
+labels: ["new component", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A new component is a promise to keep its props working, so its design is agreed here first. Please wait for a maintainer to accept it and assign it before you start building: see [the rules](https://github.com/spidder-dev/components/blob/main/CONTRIBUTING.md#the-rules).
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Kbd
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What apps need it for
+      description: Why isn't it possible, or easy, with the components that exist?
+    validations:
+      required: true
+  - type: textarea
+    id: props
+    attributes:
+      label: How an app would use it
+      description: Its props, with defaults, as a call.
+      placeholder: |
+        Kbd("Ctrl+K", size="sm")
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Keyboard and screen readers
+      description: How it works without a mouse, and the ARIA roles it needs, if any.
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples elsewhere
+      description: Links to the same component in other libraries or design systems, if you know any.
+  - type: checkboxes
+    id: work
+    attributes:
+      label: Working on it
+      options:
+        - label: I'd like to build this myself, if a maintainer assigns it to me.

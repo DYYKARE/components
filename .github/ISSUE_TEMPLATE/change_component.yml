@@ -1,0 +1,61 @@
+name: Change to a component
+description: A new prop, variant or behaviour for a component that exists.
+labels: ["enhancement", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Changes are agreed here before anyone writes code. Please wait for a maintainer to accept the change and assign it before you start: see [the rules](https://github.com/spidder-dev/components/blob/main/CONTRIBUTING.md#the-rules).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Alert
+        - AsyncView
+        - Avatar
+        - Badge
+        - Button
+        - Card
+        - Checkbox
+        - Dialog
+        - Icon
+        - Menu
+        - Progress
+        - Select
+        - Skeleton
+        - Spinner
+        - Stack
+        - Switch
+        - Table
+        - Tabs
+        - TextField
+        - Toast
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you can't do today
+      placeholder: Badge has one size, which is too big inside a Table row.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: Show how an app would use it. New props need a default, so existing apps keep working.
+      placeholder: |
+        Badge("New", size="sm")   # size is "sm" or "md", default "md"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Other ways you considered
+  - type: checkboxes
+    id: work
+    attributes:
+      label: Working on it
+      options:
+        - label: I'd like to build this myself, if a maintainer assigns it to me.

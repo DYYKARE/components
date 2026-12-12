@@ -1,34 +1,133 @@
-# spidder-ui
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spidder-dev/components/main/.github/assets/logo-dark.svg">
+    <img alt="spidder" src="https://raw.githubusercontent.com/spidder-dev/components/main/.github/assets/logo-light.svg" width="400">
+  </picture>
+</p>
 
-The components of [spidder](https://pypi.org/project/spidder/), the framework that compiles Python into web UIs. There are twenty, from `Button` to `Table`, written in the same Python a spidder app is written in.
+<h3 align="center">spidder-ui: the components of spidder, written in Python</h3>
 
-```python
-from spidder.ui import Button, Card, Dialog, Menu, Table
+<p align="center">
+  Twenty components, from <code>Button</code> to <code>Table</code>, for apps built with
+  <a href="https://pypi.org/project/spidder/">spidder</a>, the framework that compiles Python into web UIs.
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/spidder-ui/"><img alt="PyPI" src="https://img.shields.io/pypi/v/spidder-ui?color=E40C1C&label=spidder-ui"></a>
+  <a href="https://github.com/spidder-dev/components/actions/workflows/check.yml"><img alt="Checks" src="https://github.com/spidder-dev/components/actions/workflows/check.yml/badge.svg"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-0B0B0D">
+  <a href="https://github.com/spidder-dev/components/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0B0B0D"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#the-components">Components</a> ·
+  <a href="#make-them-yours">Make them yours</a> ·
+  <a href="#contributing">Contributing</a> ·
+  <a href="https://github.com/spidder-dev/components/blob/main/CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <img alt="A form, a team table with avatars and status badges, tabs, an alert and a progress bar, all spidder-ui components" src="https://raw.githubusercontent.com/spidder-dev/components/main/.github/assets/showcase.png" width="820">
+</p>
+
+<p align="center"><sub>Real components, compiled by spidder: <a href="https://github.com/spidder-dev/components/blob/main/.github/assets/showcase.py">the code behind this picture</a>.</sub></p>
+
+## Why spidder-ui
+
+- **Python all the way down.** The components are written in the same Python your app is written in. Reading one, or changing it, needs no JavaScript, no Node and no build tools.
+- **Built for keyboards and screen readers.** Interactive components are real buttons and inputs, with focus rings and ARIA labels. Menus and dialogs work with the arrow keys and Escape.
+- **Still when asked.** Components that slide, spin or shimmer stop when someone's system asks for reduced motion.
+- **Yours to restyle.** One accent colour restyles the whole library, and every component takes `className=` for the rest.
+- **Small in production.** A release build ships only the components your app uses, and only the parts of spidder's runtime they need.
+
+## Quick start
+
+`pip install spidder` installs the components too:
+
+```sh
+pip install spidder
 ```
 
-## Install
+Then import them from `spidder.ui`:
 
-`pip install spidder` installs the components too, so there is usually nothing else to do. To get newer components without waiting for a new spidder:
+```python
+from spidder import component, state
+from spidder.ui import Button, Card, Stack, Switch, TextField
+
+
+@component
+def Signup():
+    email, set_email = state("")
+    updates, set_updates = state(True)
+
+    return Card(
+        "Join the beta",
+        icon="mail",
+        children=[
+            Stack(children=[
+                TextField(email, on_input=set_email, label="Email", icon="mail"),
+                Switch(updates, on_change=set_updates, label="Send me updates"),
+                Button("Sign up", disabled=email == ""),
+            ]),
+        ],
+    )
+```
+
+```sh
+spidder dev app.py      # serves it at http://127.0.0.1:8000, and reloads as you save
+```
+
+## The components
+
+| | |
+|---|---|
+| **Actions** | `Button` (six variants, icons, three sizes and a loading state) · `Menu` (a button that opens a list of actions, driven by the keyboard) |
+| **Forms** | `TextField` · `Select` · `Checkbox` · `Switch` |
+| **Layout** | `Card` · `Stack` · `Tabs` · `Dialog` (a modal window that keeps focus inside it) |
+| **Data** | `Table` (sortable columns, avatars and badges in cells) · `Badge` · `Avatar` · `Icon` (24 icons) |
+| **Feedback** | `Alert` · `Toast` · `Progress` · `Spinner` · `Skeleton` · `AsyncView` (loading, error and retry, for data you fetch) |
+
+Every component's docstring says what each prop does, so your editor shows it as you type. The [`previews/`](https://github.com/spidder-dev/components/tree/main/previews) folder has a small app for each component, showing what it can do.
+
+## Make them yours
+
+Set the accent colour once, in your app's `pyproject.toml`, and every component uses it:
+
+```toml
+[tool.spidder]
+accent = "blue-600"      # a Tailwind colour, or any CSS colour: "#16a34a"
+```
+
+For anything else, pass `className=`. Where your class sets what the component sets, yours wins, and the rest are added:
+
+```python
+Button("Save", className="bg-emerald-600 rounded-full")    # a green pill
+```
+
+## Versions
+
+`spidder --version` names the spidder-ui version your app compiles against. To get newer components without waiting for a new spidder:
 
 ```sh
 pip install -U spidder-ui
 ```
 
-`spidder --version` names the spidder-ui version your app compiles against. Apps import the components as `spidder.ui` or as `spidder_ui`; both are the same module. spidder-ui needs spidder 0.5.0 or newer.
+Apps import the components as `spidder.ui` or `spidder_ui`; both are the same module. spidder-ui needs spidder 0.5.0 or newer. What changed in each release is in the [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md).
 
-## Work on the components
+## Contributing
 
-The components are developed in [github.com/spidder-dev/components](https://github.com/spidder-dev/components). Each one is a file, and working on one needs nothing but spidder: no Rust, no Node.
+Fixes, new variants and new components are welcome. **The rule that matters most: start from an issue, and start work only once a maintainer has assigned it to you.** A pull request without an assigned issue is closed without review. The [contributing guide](https://github.com/spidder-dev/components/blob/main/CONTRIBUTING.md) has all the rules, then explains how a component is put together.
+
+Working on a component needs nothing but Python and spidder:
 
 ```sh
 git clone https://github.com/spidder-dev/components
 cd components
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install spidder
-spidder dev
+spidder dev                                         # every component, at http://127.0.0.1:8000
 ```
-
-`spidder dev` serves the playground at http://127.0.0.1:8000. It shows every component on one page, each with its preview. Save any file and the page reloads.
 
 | Path | What it is |
 |---|---|
@@ -38,15 +137,18 @@ spidder dev
 | `tools/check.py` | The checks CI runs. Run it before you open a pull request. |
 | `tools/bundle.py` | Joins `components/` into one module, the `spidder_ui/__init__.py` the package ships. |
 
-Fixes, new variants and new components are welcome. The [contributing guide](https://github.com/spidder-dev/components/blob/main/CONTRIBUTING.md) explains how a component is put together, the rules every one follows, and how to add one.
+### How a change reaches people
 
-## How a change reaches people
-
-1. A pull request is checked by CI and reviewed.
+1. A pull request is checked by CI and reviewed by a maintainer.
 2. The maintainers release a new spidder-ui to PyPI. `pip install -U spidder-ui` gets it, and so does `pip install spidder` for new installs.
-3. spidder's next release also refreshes the copy built into the compiler. The compiler uses that copy only when the package isn't installed beside it.
+3. spidder's next release also refreshes the copy built into the compiler, which it uses only when the package isn't installed.
 
-What changed in each release is in the [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md).
+## Community
+
+- **Questions and ideas:** [Discussions](https://github.com/spidder-dev/components/discussions).
+- **Bugs and proposals:** [issues](https://github.com/spidder-dev/components/issues/new/choose), through the forms there.
+- **Security problems:** report them privately, as [SECURITY.md](https://github.com/spidder-dev/components/blob/main/SECURITY.md) explains.
+- Everyone taking part follows the [Code of Conduct](https://github.com/spidder-dev/components/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 

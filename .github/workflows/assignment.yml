@@ -1,0 +1,84 @@
+# A pull request must close an issue assigned to its author: rule 3 in
+# CONTRIBUTING.md. Maintainers' own pull requests pass, and so does one a
+# maintainer labels `trivial` (a typo or a broken link in the docs).
+#
+# pull_request_target runs this file as it is on main, with permission to
+# comment, even for pull requests from forks. That is safe here because it
+# never checks out or runs the pull request's code: it only reads its
+# description and the issues it names, through the API.
+
+name: assignment
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  issues: read
+  pull-requests: write
+
+jobs:
+  assigned:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const author = pr.user.login;
+            const MARK = "<!-- assignment-check -->";
+            const rules = "https://github.com/spidder-dev/components/blob/main/CONTRIBUTING.md#the-rules";
+
+            let problem = null;
+            const maintainer = ["OWNER", "MEMBER", "COLLABORATOR"].includes(pr.author_association);
+            const trivial = pr.labels.some((label) => label.name === "trivial");
+            if (maintainer || pr.user.type === "Bot" || trivial) {
+              core.info(`No assigned issue needed: ${maintainer ? "a maintainer's" : trivial ? "a trivial" : "a bot's"} pull request.`);
+            } else {
+              const body = pr.body || "";
+              const named = [...body.matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)\b/gi)].map((m) => Number(m[1]));
+              if (named.length === 0) {
+                problem = "doesn't say which issue it closes. Add `Closes #123` to its description, naming the issue a maintainer assigned to you.";
+              } else {
+                let assigned = false;
+                for (const number of named) {
+                  try {
+                    const { data: issue } = await github.rest.issues.get({ ...context.repo, issue_number: number });
+                    if (!issue.pull_request && issue.assignees.some((a) => a.login === author)) assigned = true;
+                  } catch (error) {
+                    core.info(`#${number}: ${error.message}`);
+                  }
+                }
+                if (!assigned) {
+                  const list = named.map((n) => `#${n}`).join(", ");
+                  problem = named.length === 1
+                    ? `closes ${list}, which isn't assigned to @${author}.`
+                    : `closes ${list}, none of which is assigned to @${author}.`;
+                }
+              }
+            }
+
+            // One comment from this check, kept up to date, and removed once it passes.
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...context.repo,
+              issue_number: pr.number,
+              per_page: 100,
+            });
+            const ours = comments.find((c) => c.user.type === "Bot" && c.body.includes(MARK));
+            if (!problem) {
+              if (ours) await github.rest.issues.deleteComment({ ...context.repo, comment_id: ours.id });
+              return;
+            }
+            const text = [
+              MARK,
+              `Thanks for the pull request, @${author}! It ${problem}`,
+              "",
+              `In this repository, work starts once a maintainer has assigned you an issue ([the rules](${rules})), and a pull request without one is closed without review.`,
+              "If you haven't been assigned yet, ask on the issue and wait for a maintainer. Once you are, edit this description or push a commit, and this check runs again.",
+            ].join("\n");
+            if (ours) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: ours.id, body: text });
+            } else {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: pr.number, body: text });
+            }
+            core.setFailed(`This pull request ${problem}`);

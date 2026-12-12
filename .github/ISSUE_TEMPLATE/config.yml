@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/spidder-dev/components/discussions
+    about: How do I...? Is this a good idea? Ask in Discussions.
+  - name: Security problem
+    url: https://github.com/spidder-dev/components/security/advisories/new
+    about: Report it privately, not in a public issue. See SECURITY.md.

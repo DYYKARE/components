@@ -1,6 +1,32 @@
-# Contributing
+# Contributing to spidder-ui
 
-Thanks for helping. This guide covers what you need to fix a component, add to one, or add a new one. If something here is unclear, open an issue and ask: that's a bug in this guide.
+Thanks for wanting to help. This guide has two parts: **the rules**, which say how work is picked up and reviewed, and **the technical guide**, which explains how a component is put together. Read the rules first: a pull request that doesn't follow them is closed without review, however good the code is.
+
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## The rules
+
+These exist so that no one spends a weekend on work that can't be merged, and so two people never build the same thing.
+
+1. **Every change starts with an issue.** Search the [open and closed issues](https://github.com/spidder-dev/components/issues?q=is%3Aissue) first. If there's none, open one with the right form: a bug, a change to a component, or a new component.
+2. **Wait to be assigned.** Comment on the issue that you'd like to work on it, and say in a few lines how you'd go about it. Start once a maintainer has assigned the issue to you, not before. An issue may be declined, need a different approach, or already be someone else's.
+3. **Pull requests need an assigned issue.** A pull request must close an issue assigned to its author, with `Closes #123` in its description. One without that is closed without review. An automatic check, `assigned`, enforces this. The only exception is a typo or a broken link in the docs.
+4. **One issue at a time.** Hold one assigned issue at a time. Ask for the next once your pull request is merged or closed.
+5. **Show progress within 7 days.** Within a week of being assigned, open a draft pull request or post an update on the issue. Otherwise a maintainer may unassign you and offer the issue to someone else. Need longer? Say so on the issue; that's fine.
+6. **One issue per pull request, and nothing else in it.** No unrelated fixes, renames or reformatting. They make a change hard to review and are asked to be removed.
+7. **Ready means ready.** Before you ask for review, `python tools/check.py` passes and the pull request's checklist is done. Until then, keep the pull request a draft.
+8. **Design is decided on the issue.** New props, renamed props and new components are agreed on the issue before any code. The maintainers have the final say on what goes into the library.
+9. **Be patient with reviews.** Maintainers review as soon as they can. If a week passes with no reply, one polite reminder on the pull request is fine.
+
+The maintainers are listed in [CODEOWNERS](.github/CODEOWNERS). Questions that aren't bugs or proposals go to [Discussions](https://github.com/spidder-dev/components/discussions), and security problems are reported privately, as [SECURITY.md](SECURITY.md) explains.
+
+### Good issues to start with
+
+Issues labelled [`good first issue`](https://github.com/spidder-dev/components/labels/good%20first%20issue) are small and well described, and [`help wanted`](https://github.com/spidder-dev/components/labels/help%20wanted) marks issues the maintainers would like someone to take. New issues start as `needs triage` until a maintainer has looked at them. Don't ask to be assigned to one before then.
+
+# The technical guide
+
+If something here is unclear, open an issue and ask: that's a bug in this guide.
 
 ## Set up
 
@@ -40,7 +66,7 @@ A component file may import from three places:
 
 spidder compiles Python ahead of time, so it handles the subset of Python a UI needs, not all of it. Write things the way the existing components do. If the compiler refuses something, its error says why and usually what to write instead.
 
-## The rules every component follows
+## Design rules for every component
 
 These are what make the components feel like one library. Reviews check for them.
 
@@ -54,14 +80,19 @@ These are what make the components feel like one library. Reviews check for them
 
 ## Changing a component
 
-1. Edit its file in `components/`.
-2. Show the change in its preview in `previews/`, if it adds something: a new variant gets a button in the preview.
-3. Run the checks: `python tools/check.py`.
-4. Open a pull request. Say what changed and why, and add a screenshot if it looks different.
+Once the issue is assigned to you:
+
+1. Make a branch, named after the issue: `git switch -c 42-badge-sizes`.
+2. Edit the component's file in `components/`.
+3. Show the change in its preview in `previews/`, if it adds something: a new variant gets a button in the preview.
+4. Run the checks: `python tools/check.py`.
+5. Open a pull request, with `Closes #42` in its description. Say what changed and why, and add a screenshot if it looks different: before and after, if it changes something already there.
+
+Keep commit messages short and in the imperative, as the history does: "Add sizes to Badge", not "added sizes".
 
 ## Adding a component
 
-Take `Badge` as the pattern, and say it's called `Kbd`:
+Once its issue is assigned to you, take `Badge` as the pattern. Say the new component is called `Kbd`:
 
 1. **`components/kbd.py`** holds the component, following the rules above.
 2. **`previews/kbd.py`** holds a `KbdDemo` component that shows its variants. It imports with `from components.kbd import Kbd`.
@@ -72,7 +103,7 @@ Take `Badge` as the pattern, and say it's called `Kbd`:
 
 Every name across `components/` ends up in one module, `spidder_ui` (which apps also import as `spidder.ui`). So a new component, constant or helper needs a name no other file uses; the bundler stops if two clash.
 
-It's worth opening an issue before you build a big component. Then we can agree on its props first.
+A new component starts, like any change, with an issue (use the new component form) assigned to you. Its props are agreed there before you build it.
 
 ## The checks
 
