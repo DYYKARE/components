@@ -1,6 +1,6 @@
 from spidder import component, state, every, div, p
 from components.button import Button
-from components.file_picker import FilePicker, MultiFilePicker
+from components.file_picker import FilePicker, FileThumbnail, MultiFilePicker
 from components.stack import Stack
 
 
@@ -48,6 +48,13 @@ def FilePickerDemo():
                         ],
                     ),
                     p("Upload pretends to send the profile photo and the photos.", className="text-xs text-zinc-500"),
+                    # FileThumbnail on its own, as the rows of a list of your own.
+                    div(
+                        className="flex flex-wrap gap-2",
+                        children=[FileThumbnail(f, key=f["name"] + str(f["size"])) for f in attachments + photos],
+                    )
+                    if attachments or photos
+                    else None,
                 ],
             ),
             div(

@@ -4,6 +4,14 @@ What changed in each release of spidder-ui on
 [PyPI](https://pypi.org/project/spidder-ui/). `pip install -U spidder-ui`
 gets the newest.
 
+## Unreleased
+
+### Fixed
+
+- `FileThumbnail` can be a list row of its own,
+  `[FileThumbnail(f, key=f["name"]) for f in files]`: it always returns one
+  element now (#20).
+
 ## 0.3.0
 
 File pickers: `FilePicker` for one file and `MultiFilePicker` for several,

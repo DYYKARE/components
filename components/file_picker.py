@@ -111,34 +111,33 @@ def FileThumbnail(file: dict, size: str = "md", className: str = ""):
     "size" and "type", as a file input or `on_drop` gives it. `size` is "md"
     (a 44px square, for a row) or "fill" (the whole of its box, for a tile).
     The pickers use it; it shows a picked file anywhere else too."""
-    return (
-        img(
-            src=preview(file),
-            alt="",
-            className=merge_classes(
-                ("size-full" if size == "fill" else "size-11 rounded-lg")
-                + " shrink-0 bg-zinc-100 object-cover ring-1 ring-inset ring-zinc-950/5",
-                className,
+    # Always one element, the box, so it can be a list row of its own.
+    return div(
+        className=merge_classes(
+            ("size-full" if size == "fill" else "size-11 rounded-lg")
+            + " relative flex shrink-0 items-center justify-center overflow-hidden "
+            # A hairline drawn over the picture, so a white image keeps its edge.
+            "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset "
+            + (
+                "bg-zinc-100 after:ring-zinc-950/5"
+                if file_is_image(file)
+                else "bg-accent-soft text-accent-ink after:ring-accent/10"
             ),
-        )
-        if file_is_image(file)
-        else div(
-            className=merge_classes(
-                ("size-full" if size == "fill" else "size-11 rounded-lg")
-                + " relative flex shrink-0 items-center justify-center bg-accent-soft text-accent-ink "
-                "ring-1 ring-inset ring-accent/10",
-                className,
+            className,
+        ),
+        children=[
+            img(src=preview(file), alt="", className="size-full object-cover")
+            if file_is_image(file)
+            else Icon("file", size="lg", className="size-7 stroke-[1.5]" if size == "fill" else "stroke-[1.5]"),
+            None
+            if file_is_image(file)
+            else span(
+                file_extension(file),
+                className="absolute rounded-[4px] bg-accent px-1 font-semibold tracking-wide text-accent-contrast "
+                "shadow-sm shadow-accent/30 "
+                + ("bottom-[calc(50%-1.6rem)] text-[10px] leading-4" if size == "fill" else "bottom-1 text-[8px] leading-3"),
             ),
-            children=[
-                Icon("file", size="lg", className="size-7 stroke-[1.5]" if size == "fill" else "stroke-[1.5]"),
-                span(
-                    file_extension(file),
-                    className="absolute rounded-[4px] bg-accent px-1 font-semibold tracking-wide text-accent-contrast "
-                    "shadow-sm shadow-accent/30 "
-                    + ("bottom-[calc(50%-1.6rem)] text-[10px] leading-4" if size == "fill" else "bottom-1 text-[8px] leading-3"),
-                ),
-            ],
-        )
+        ],
     )
 
 
