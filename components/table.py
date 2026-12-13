@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from typing import Callable
+
 from spidder import (
+    Element,
     merge_classes,
     button,
     component,
@@ -27,6 +30,7 @@ def Table(
     rows: list,
     empty: str = "Nothing here yet",
     striped: bool = False,
+    cell: Callable[[dict, str], Element] = None,
     className: str = "",
 ):
     """A table. `columns` is a list of dicts: `{"key": "name", "label":
@@ -40,7 +44,19 @@ def Table(
 
     `rows` is a list of dicts, one per row. Clicking a column's header sorts
     by it; clicking again reverses the order, and a third time restores the
-    original. With no rows it shows `empty`."""
+    original. With no rows it shows `empty`.
+
+    `cell` puts your own elements in cells: a lambda given the row and the
+    column's key, which returns elements for that cell, or `None` for the
+    table's own (`TableCell`)::
+
+        Table(columns, people, cell=lambda row, key: Button(
+            "Remove", size="sm", on_click=lambda: remove(row["id"])
+        ) if key == "actions" else None)
+
+    The lambda can use your component's state. A column only your lambda
+    fills needs no value in the rows, if it is not sortable:
+    `{"key": "actions", "label": "", "sortable": False}`."""
     sort_by, set_sort_by = state("")
     descending, set_descending = state(False)
     shown = sorted(rows, key=lambda row: row[sort_by], reverse=descending) if sort_by else rows
@@ -124,18 +140,9 @@ def Table(
                                             else "text-zinc-600"
                                         ),
                                         children=[
-                                            div(
-                                                className="flex items-center gap-3",
-                                                children=[Avatar(str(row[column["key"]]), size="sm"), span(str(row[column["key"]]))],
-                                            )
-                                            if column.get("avatar", False)
-                                            else Badge(
-                                                str(row[column["key"]]),
-                                                tone=column["badge"].get(str(row[column["key"]]), "slate"),
-                                                dot=True,
-                                            )
-                                            if column.get("badge", None)
-                                            else span(str(row[column["key"]])),
+                                            cell(row, column["key"]) or TableCell(column, row)
+                                            if cell
+                                            else TableCell(column, row)
                                         ],
                                     )
                                     for column in columns
@@ -160,4 +167,26 @@ def Table(
             if not shown
             else None,
         ],
+    )
+
+
+@component
+def TableCell(column: dict, row: dict, className: str = ""):
+    """What `Table` shows in a cell: the row's value for the column, as text,
+    with its `Avatar`, or as a `Badge`, as the column says. A `cell` lambda
+    can show it beside elements of its own."""
+    return (
+        div(
+            className=merge_classes("flex items-center gap-3", className),
+            children=[Avatar(str(row[column["key"]]), size="sm"), span(str(row[column["key"]]))],
+        )
+        if column.get("avatar", False)
+        else Badge(
+            str(row[column["key"]]),
+            tone=column["badge"].get(str(row[column["key"]]), "slate"),
+            dot=True,
+            className=className,
+        )
+        if column.get("badge", None)
+        else span(str(row[column["key"]]), className=className)
     )
