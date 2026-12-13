@@ -27,6 +27,9 @@ ICONS = {
     "copy": "M9 9h11v11H9zM5 15H4V4h11v1",
     "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
     "download": "M12 4v11M7 10l5 5 5-5M5 20h14",
+    "upload": "M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3",
+    "file": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5",
+    "image": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01",
     "more": "M5 12h.01M12 12h.01M19 12h.01",
     "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
 }
@@ -37,7 +40,7 @@ def Icon(name: str, size: str = "md", className: str = ""):
     """An icon from the set in `ICONS`, drawn in the current text colour:
     check, x, plus, minus, chevron-down/up/left/right, chevrons-up-down,
     arrow-right, info, success, warning, error, search, mail, user, settings,
-    edit, copy, trash, download, more, calendar. `size` is "sm", "md" or "lg"."""
+    edit, copy, trash, download, upload, file, image, more, calendar. `size` is "sm", "md" or "lg"."""
     return svg(
         view_box="0 0 24 24",
         fill="none",

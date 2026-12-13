@@ -4,6 +4,35 @@ What changed in each release of spidder-ui on
 [PyPI](https://pypi.org/project/spidder-ui/). `pip install -U spidder-ui`
 gets the newest.
 
+## Unreleased
+
+File pickers. Needs spidder 0.8.0 or newer, the first with file uploads.
+
+### Added
+
+- **`FilePicker`**: one file, chosen with a click or dropped on it. The
+  dashed area lifts its icon and fills with the accent while a file is
+  dragged over it. Once picked, the file shows as a card with its picture
+  (an image's own, or its extension on a page), name and size, and buttons
+  to replace or remove it; dropping another file on the card replaces it.
+  `FilePicker(file, set_file, accept="image/*", max_size=2_000_000)`.
+- **`MultiFilePicker`**: several files, added a few at a time, as a `list`
+  of rows or a `grid` of tiles (`view="grid"`, for photos). A header counts
+  them, adds up their size and clears them all; a file already in the list
+  isn't added twice.
+- Both check `accept` and `max_size` for dropped files too, which skip the
+  browser's own filter, and `MultiFilePicker` takes `max_files`. A file
+  that breaks a limit is turned away with a message naming it and saying
+  why ("huge.png can't be used: it's larger than 2 MB.").
+- Both take `uploading` and `progress`, `post`'s second and fifth names,
+  to show an upload's progress and lock the files while it runs.
+- `FileThumbnail(file)`: a picked file's picture, for lists of your own.
+- Icons: `upload`, `file` and `image`.
+
+### Changed
+
+- Needs spidder 0.8.0 or newer (was 0.7.0).
+
 ## 0.2.0
 
 Your own elements in a Table's cells, and a Checkbox that can be locked.
