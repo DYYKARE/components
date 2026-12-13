@@ -18,7 +18,7 @@ These exist so that no one spends a weekend on work that can't be merged, and so
 8. **Design is decided on the issue.** New props, renamed props and new components are agreed on the issue before any code. The maintainers have the final say on what goes into the library.
 9. **Be patient with reviews.** Maintainers review as soon as they can. If a week passes with no reply, one polite reminder on the pull request is fine.
 
-The maintainers are listed in [CODEOWNERS](.github/CODEOWNERS). Questions that aren't bugs or proposals go to [Discussions](https://github.com/spidder-dev/components/discussions), and security problems are reported privately, as [SECURITY.md](SECURITY.md) explains.
+The maintainers are listed in [CODEOWNERS](.github/CODEOWNERS). Questions that aren't bugs or proposals go to [Discussions](https://github.com/spidder-dev/components/discussions) or the [Discord server](https://discord.gg/Gth6aVUfzR), and security problems are reported privately, as [SECURITY.md](SECURITY.md) explains.
 
 ### Good issues to start with
 
