@@ -4,9 +4,11 @@ What changed in each release of spidder-ui on
 [PyPI](https://pypi.org/project/spidder-ui/). `pip install -U spidder-ui`
 gets the newest.
 
-## Unreleased
+## 0.3.0
 
-File pickers. Needs spidder 0.8.0 or newer, the first with file uploads.
+File pickers: `FilePicker` for one file and `MultiFilePicker` for several,
+picked with a click or dropped. Needs spidder 0.8.0 or newer, the first
+with file uploads: `pip install -U spidder spidder-ui`.
 
 ### Added
 
