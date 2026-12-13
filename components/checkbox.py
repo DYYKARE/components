@@ -8,33 +8,38 @@ from .icon import Icon
 
 
 @component
-def Checkbox(checked: bool, on_change: Callable[[bool], None], label: str, description: str = "", className: str = ""):
+def Checkbox(checked: bool, on_change: Callable[[bool], None], label: str, description: str = "", disabled: bool = False, className: str = ""):
     """A checkbox with its label, and an optional description under it.
     Clicking anywhere on it toggles it; it is a real checkbox underneath, so
-    keyboards and forms treat it as one."""
+    keyboards and forms treat it as one.
+    `disabled` locks it as it is: it is dimmed, and neither mouse nor keyboard can toggle it."""
     return label(
         className=merge_classes(
-            "group flex w-fit cursor-pointer items-start gap-3 select-none", className
+            "group flex w-fit items-start gap-3 select-none "
+            + ("cursor-not-allowed opacity-50" if disabled else "cursor-pointer"),
+            className,
         ),
         children=[
             input(
                 type="checkbox",
                 checked=checked,
                 aria_label=label,
+                disabled=disabled,
                 on_change=on_change,
                 className="peer sr-only",
             ),
             span(
                 className="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-[6px] "
-                "transition duration-150 group-active:scale-90 peer-focus-visible:outline-3 "
+                "transition duration-150 peer-focus-visible:outline-3 "
                 "peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 "
                 "motion-reduce:transition-none "
+                + ("" if disabled else "group-active:scale-90 ")
                 + (
                     "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong "
                     "inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30"
                     if checked
                     else "bg-white text-transparent ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] "
-                    "group-hover:ring-accent/40"
+                    + ("" if disabled else "group-hover:ring-accent/40")
                 ),
                 children=[
                     span(
