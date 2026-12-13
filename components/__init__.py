@@ -12,7 +12,7 @@ each, and contributions are welcome there.
 
 Components: Button, Badge, Avatar, Card, Stack, Icon, TextField, Checkbox,
 Switch, Select, Tabs, Alert, Spinner, Skeleton, Progress, Toast, AsyncView,
-Dialog, Menu and Table.
+Dialog, Menu, Table and TableCell.
 
 The look: zinc greys with one accent colour (near-black unless you set
 `accent` under `[tool.spidder]`), surfaces lifted by a

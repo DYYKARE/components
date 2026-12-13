@@ -4,6 +4,21 @@ What changed in each release of spidder-ui on
 [PyPI](https://pypi.org/project/spidder-ui/). `pip install -U spidder-ui`
 gets the newest.
 
+## Unreleased
+
+### Added
+
+- **Your own elements in a Table's cells.** `Table(..., cell=lambda row, key:
+  ...)` builds a cell from the row and the column's key: a button, a link, any
+  component. `None` from the lambda keeps the table's own cell. The lambda can
+  use your component's state, so a Remove button can change your list, and
+  what it builds updates in place when the row does. Needs spidder 0.7.0,
+  which compiles props that build elements.
+- `TableCell(column, row)`: the table's own cell, as text, an `Avatar` or a
+  `Badge`, for a `cell` lambda to show beside elements of its own.
+- `Checkbox(..., disabled=True)`: dimmed, and neither mouse nor keyboard can
+  toggle it (#13).
+
 ## 0.1.0
 
 The first release as a package of its own. The twenty components are those of

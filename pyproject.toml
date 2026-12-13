@@ -17,8 +17,8 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-# 0.5.0 is the first compiler that finds this package once it is installed.
-dependencies = ["spidder>=0.5.0"]
+# 0.7.0 is the first compiler with props that build elements (Table's cell=).
+dependencies = ["spidder>=0.7.0"]
 keywords = ["ui", "components", "spidder", "tailwind", "frontend"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
