@@ -16,6 +16,7 @@ from previews.button import ButtonDemo
 from previews.card import CardDemo
 from previews.checkbox import CheckboxDemo
 from previews.dialog import DialogDemo
+from previews.file_picker import FilePickerDemo
 from previews.icon import IconDemo
 from previews.menu import MenuDemo
 from previews.progress import ProgressDemo
@@ -51,6 +52,7 @@ PAGES = [
     {"title": "Dialog", "file": "dialog"},
     {"title": "Menu", "file": "menu"},
     {"title": "Table", "file": "table"},
+    {"title": "FilePicker", "file": "file_picker"},
 ]
 
 
@@ -136,6 +138,7 @@ def Playground():
                     Preview("Dialog", "dialog", children=[DialogDemo()]),
                     Preview("Menu", "menu", children=[MenuDemo()]),
                     Preview("Table", "table", children=[TableDemo()]),
+                    Preview("FilePicker", "file_picker", children=[FilePickerDemo()]),
                 ],
             ),
         ],
