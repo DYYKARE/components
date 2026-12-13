@@ -8,7 +8,7 @@
 <h3 align="center">spidder-ui: the components of spidder, written in Python</h3>
 
 <p align="center">
-  Twenty components, from <code>Button</code> to <code>Table</code>, for apps built with
+  Twenty-one components, from <code>Button</code> to <code>Table</code>, for apps built with
   <a href="https://pypi.org/project/spidder/">spidder</a>, the framework that compiles Python into web UIs.
 </p>
 
@@ -85,7 +85,7 @@ spidder dev app.py      # serves it at http://127.0.0.1:8000, and reloads as you
 | **Actions** | `Button` (six variants, icons, three sizes and a loading state) · `Menu` (a button that opens a list of actions, driven by the keyboard) |
 | **Forms** | `TextField` · `Select` · `Checkbox` · `Switch` |
 | **Layout** | `Card` · `Stack` · `Tabs` · `Dialog` (a modal window that keeps focus inside it) |
-| **Data** | `Table` (sortable columns, avatars and badges in cells) · `Badge` · `Avatar` · `Icon` (24 icons) |
+| **Data** | `Table` (sortable columns, avatars and badges in cells, or your own elements with `cell=`) · `TableCell` · `Badge` · `Avatar` · `Icon` (24 icons) |
 | **Feedback** | `Alert` · `Toast` · `Progress` · `Spinner` · `Skeleton` · `AsyncView` (loading, error and retry, for data you fetch) |
 
 Every component's docstring says what each prop does, so your editor shows it as you type. The [`previews/`](https://github.com/spidder-dev/components/tree/main/previews) folder has a small app for each component, showing what it can do.
@@ -113,7 +113,7 @@ Button("Save", className="bg-emerald-600 rounded-full")    # a green pill
 pip install -U spidder-ui
 ```
 
-Apps import the components as `spidder.ui` or `spidder_ui`; both are the same module. spidder-ui needs spidder 0.5.0 or newer. What changed in each release is in the [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md).
+Apps import the components as `spidder.ui` or `spidder_ui`; both are the same module. spidder-ui 0.2.0 needs spidder 0.7.0 or newer; to upgrade both, `pip install -U spidder spidder-ui`. What changed in each release is in the [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md).
 
 ## Contributing
 

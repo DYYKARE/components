@@ -4,7 +4,10 @@ What changed in each release of spidder-ui on
 [PyPI](https://pypi.org/project/spidder-ui/). `pip install -U spidder-ui`
 gets the newest.
 
-## Unreleased
+## 0.2.0
+
+Your own elements in a Table's cells, and a Checkbox that can be locked.
+Needs spidder 0.7.0 or newer: `pip install -U spidder spidder-ui`.
 
 ### Added
 
