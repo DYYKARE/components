@@ -4,7 +4,9 @@ What changed in each release of spidder-ui on
 [PyPI](https://pypi.org/project/spidder-ui/). `pip install -U spidder-ui`
 gets the newest.
 
-## Unreleased
+## 0.3.1
+
+A fix for `FileThumbnail`. Needs spidder 0.8.0 or newer, as 0.3.0 does.
 
 ### Fixed
 
