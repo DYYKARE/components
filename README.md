@@ -146,6 +146,7 @@ spidder dev                                         # every component, at http:/
 
 ## Community
 
+- **Chat with us:** [Discord](https://discord.gg/Gth6aVUfzR), for questions, help and what you're building.
 - **Questions and ideas:** [Discussions](https://github.com/spidder-dev/components/discussions).
 - **Bugs and proposals:** [issues](https://github.com/spidder-dev/components/issues/new/choose), through the forms there.
 - **Security problems:** report them privately, as [SECURITY.md](https://github.com/spidder-dev/components/blob/main/SECURITY.md) explains.
