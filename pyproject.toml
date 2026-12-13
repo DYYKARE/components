@@ -50,3 +50,8 @@ entry = "playground.py"
 # The accent colour the components are drawn in, near-black unless set: try
 # "blue-600" or "#16a34a" to check a change works in every accent.
 # accent = "blue-600"
+
+# `ruff check`, as CI runs it: undefined names, unused imports and syntax
+# errors. Style is left to the person writing.
+[tool.ruff.lint]
+select = ["F", "E9"]
